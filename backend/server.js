@@ -2,7 +2,7 @@ const sequelize = require('./configs/databaseConfig');
 const constants = require('./utils/const');
 require('dotenv').config();
 
-// 1. Uvozimo prvo osnovne modele bez stranih kljuceva
+// 1. Sifarnici (bez stranih kljuceva)
 const Role = require('./models/Role');
 const SchoolPropertyType = require('./models/SchoolPropertyType');
 const SchoolType = require('./models/SchoolType');
@@ -12,10 +12,27 @@ const Conduct = require('./models/Conduct');
 const Grade = require('./models/Grade');
 const TestCategory = require('./models/TestCategory');
 
-// 2. Uvozimo modele koji zavise od gornjih sifarnika
+// 2. Osnovni entiteti
 const User = require('./models/User');
 const School = require('./models/School');
 const Class = require('./models/Class');
+
+// 3. Profili korisnika (Parent prije Student!)
+const Employee = require('./models/Employee');
+const Parent = require('./models/Parent');
+const Student = require('./models/Student');
+
+// 4. Vezne tabele (N:M)
+const ClassSubject = require('./models/ClassSubject');
+const EmployeeClass = require('./models/EmployeeClass');
+const EmployeeSubject = require('./models/EmployeeSubject');
+
+// 5. Evidencija nastave i sesije
+const ClassSession = require('./models/ClassSession');
+const Attendance = require('./models/Attendance');
+const Test = require('./models/Test');
+const Sessions = require('./models/Sessions');
+const Cookie = require('./models/Cookie');
 
 async function seedLookupTables() {
     const lookups = [
@@ -45,10 +62,10 @@ async function startServer() {
         console.log('[BAZA] Uspjesno povezano sa Supabase PostgreSQL bazom!');
 
         await sequelize.sync({ alter: true });
-        console.log('[BAZA] Sve tabele su uspjesno kreirane/azurirane!');
+        console.log('[BAZA] Svih 22 modela je sinhronizovano sa bazom!');
 
         await seedLookupTables();
-        console.log('[BAZA] Svih 8 sifarnika iz const.js je popunjeno!');
+        console.log('[BAZA] Svi sifarnici su azurirani!');
 
     } catch (error) {
         console.error('[GRESKA]:', error);
