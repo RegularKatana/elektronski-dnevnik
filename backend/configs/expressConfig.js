@@ -14,6 +14,12 @@ const userRoutes = require('../routes/UserRoutes');
 const employeeRoutes = require('../routes/EmployeeRoutes');
 const parentRoutes = require('../routes/ParentRoutes');
 const studentRoutes = require('../routes/StudentRoutes');
+const employeeClassRoutes = require('../routes/EmployeeClassRoutes');
+const employeeSubjectRoutes = require('../routes/EmployeeSubjectRoutes');
+const classSessionRoutes = require('../routes/ClassSessionRoutes');
+const attendanceRoutes = require('../routes/AttendanceRoutes');
+const testRoutes = require('../routes/TestRoutes');
+const cookieRoutes = require('../routes/CookieRoutes');
 
 function configureExpress() {
     const app = express();
@@ -33,7 +39,7 @@ function configureExpress() {
     app.use(passport.initialize());
     app.use(passport.session());
 
-    // API rute
+    // Sve API rute aplikacije
     app.use(`${apiUrl}/auth`, authRoutes);
     app.use(`${apiUrl}/schools`, schoolRoutes);
     app.use(`${apiUrl}/classes`, classRoutes);
@@ -42,6 +48,12 @@ function configureExpress() {
     app.use(`${apiUrl}/employees`, employeeRoutes);
     app.use(`${apiUrl}/parents`, parentRoutes);
     app.use(`${apiUrl}/students`, studentRoutes);
+    app.use(`${apiUrl}/employee-classes`, employeeClassRoutes);
+    app.use(`${apiUrl}/employee-subjects`, employeeSubjectRoutes);
+    app.use(`${apiUrl}/class-sessions`, classSessionRoutes);
+    app.use(`${apiUrl}/attendances`, attendanceRoutes);
+    app.use(`${apiUrl}/tests`, testRoutes);
+    app.use(`${apiUrl}/cookies`, cookieRoutes);
 
     return app;
 }

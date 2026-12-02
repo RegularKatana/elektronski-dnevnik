@@ -1,6 +1,7 @@
 const sequelize = require('./configs/databaseConfig');
 const configureExpress = require('./configs/expressConfig');
 const constants = require('./utils/const');
+const { startCronJobs } = require('./services/cronAutomationService');
 require('dotenv').config();
 
 // 1. Sifarnici (bez stranih kljuceva)
@@ -73,6 +74,7 @@ async function startServer() {
 
         app.listen(PORT, () => {
             console.log(`[SERVER] Backend radi na http://localhost:${PORT}${constants.apiUrl}`);
+            startCronJobs();
         });
     } catch (error) {
         console.error('[GRESKA]:', error);
