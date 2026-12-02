@@ -1,4 +1,5 @@
 const sequelize = require('./configs/databaseConfig');
+const configureExpress = require('./configs/expressConfig');
 const constants = require('./utils/const');
 require('dotenv').config();
 
@@ -61,12 +62,18 @@ async function startServer() {
         await sequelize.authenticate();
         console.log('[BAZA] Uspjesno povezano sa Supabase PostgreSQL bazom!');
 
-        await sequelize.sync({ alter: true });
+        await sequelize.sync();
         console.log('[BAZA] Svih 22 modela je sinhronizovano sa bazom!');
 
         await seedLookupTables();
         console.log('[BAZA] Svi sifarnici su azurirani!');
 
+        const app = configureExpress();
+        const PORT = process.env.SERVER_PORT || 1234;
+
+        app.listen(PORT, () => {
+            console.log(`[SERVER] Backend radi na http://localhost:${PORT}${constants.apiUrl}`);
+        });
     } catch (error) {
         console.error('[GRESKA]:', error);
     }
