@@ -7,6 +7,13 @@ const initializePassport = require('../utils/auth');
 const { apiUrl } = require('../utils/const');
 
 const authRoutes = require('../routes/AuthRoutes');
+const schoolRoutes = require('../routes/SchoolRoutes');
+const classRoutes = require('../routes/ClassRoutes');
+const subjectRoutes = require('../routes/SubjectRoutes');
+const userRoutes = require('../routes/UserRoutes');
+const employeeRoutes = require('../routes/EmployeeRoutes');
+const parentRoutes = require('../routes/ParentRoutes');
+const studentRoutes = require('../routes/StudentRoutes');
 
 function configureExpress() {
     const app = express();
@@ -28,6 +35,13 @@ function configureExpress() {
 
     // API rute
     app.use(`${apiUrl}/auth`, authRoutes);
+    app.use(`${apiUrl}/schools`, schoolRoutes);
+    app.use(`${apiUrl}/classes`, classRoutes);
+    app.use(`${apiUrl}/subjects`, subjectRoutes);
+    app.use(`${apiUrl}/users`, userRoutes);
+    app.use(`${apiUrl}/employees`, employeeRoutes);
+    app.use(`${apiUrl}/parents`, parentRoutes);
+    app.use(`${apiUrl}/students`, studentRoutes);
 
     return app;
 }
