@@ -1,0 +1,13 @@
+[200~# Zavisnosti i paketi
+node_modules/
+
+# Tajni podaci i konfiguracija baze
+.env
+backend/.env
+frontend/.env
+
+# Sistemski i build fajlovi
+.DS_Store
+Thumbs.db
+build/
+dist/
